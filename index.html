@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Interactive 3D simulation of a connected normal and premium parking system."><title>ParkFlow — Smart Parking Simulator</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><div class="mark">P<span>.</span></div><div><b>parkflow</b><small>SMART PARKING LAB</small></div></div><div class="header-right"><span class="demo"><i></i> Interactive simulation</span><button id="reset" class="outline">↻ Reset demo</button></div></header>
+<main>
+<div class="intro"><div><div class="eyebrow">CONNECTED PARKING EXPERIENCE</div><h1>Parking, in real time.</h1><p>Book a premium bay on the phone, park a car, or let it leave. Watch every indicator update together.</p></div><div class="location"><span class="loc-icon">⌖</span><div><b>City Centre Parking</b><small>16 bays · Demonstration facility</small></div></div></div>
+<section class="stats" aria-label="Live parking counts">
+<div class="stat"><span>Total capacity</span><strong id="total">16</strong><small>Normal + premium</small></div>
+<div class="stat"><span><i class="dot green"></i> Normal available</span><strong id="normalCount">—</strong><small>Walk-in parking</small></div>
+<div class="stat"><span><i class="dot blue"></i> Premium bookable</span><strong id="premiumCount">—</strong><small>Available to reserve</small></div>
+<div class="stat"><span><i class="dot amber"></i> Reserved &amp; empty</span><strong id="reservedCount">—</strong><small>Awaiting arrival</small></div>
+<div class="stat"><span><i class="dot red"></i> Occupied</span><strong id="occupiedCount">—</strong><small>Cars physically parked</small></div>
+</section>
+<div class="workspace">
+<section class="lot panel">
+<div class="panel-head"><div><h2>Live 3D parking lot</h2><small>Select a bay or parked car. Click the incoming car to park.</small></div><div class="view-controls"><button id="rotateLeft" title="Rotate left" aria-label="Rotate left">↶</button><button id="rotateRight" title="Rotate right" aria-label="Rotate right">↷</button><button id="topView">Top view</button></div></div>
+<div class="scene" id="scene"><canvas id="canvas" aria-label="Interactive three-dimensional parking lot"></canvas><div class="scene-badge"><i></i> Sensor network online</div><div class="view-hint">Drag to rotate · Scroll to zoom</div><div class="scene-tip" id="tooltip"></div><div class="busy" id="busy" hidden>Vehicle moving…</div></div>
+<div class="legend"><span><i class="dot green"></i> Normal vacant</span><span><i class="dot blue"></i> Premium available</span><span><i class="dot amber"></i> Reserved</span><span><i class="dot red"></i> Occupied</span><span><i class="dot grey"></i> Offline</span></div>
+<div class="lot-bottom">
+<div class="display"><span class="display-label">ENTRANCE LED DISPLAY</span><div><div><small>NORMAL FREE</small><strong id="displayNormal">00</strong></div><span class="display-divider"></span><div><small>PREMIUM BOOKABLE</small><strong id="displayPremium">00</strong></div></div><small id="displayHeld" class="held">0 reserved &amp; empty</small></div>
+<div class="action"><div class="action-top"><div><small>SELECTED BAY</small><h3 id="selectedName">A03</h3></div><span id="selectedStatus" class="status">Normal vacant</span></div><div class="select-row"><label for="baySelect">Choose bay</label><select id="baySelect"></select></div><div id="actionButtons" class="action-buttons"></div><p id="actionHint"></p></div>
+</div>
+</section>
+<aside class="phone-panel panel" id="phone-panel">
+<div class="panel-head"><div><h2>Driver app</h2><small>Simulated mobile experience</small></div><span class="phone-tag">LIVE SYNC</span></div>
+<div class="phone"><div class="notch"></div><div class="phone-status"><b>9:41</b><span>▂▄▆ &nbsp;▰</span></div><div class="phone-body">
+<div class="phone-brand"><div class="mini-mark">P.</div> parkflow <span>⌖</span></div><div class="phone-location"><small>YOUR DESTINATION</small><h3>City Centre</h3><p>Shopping · Dining · Cinema</p></div>
+<div class="phone-option"><div><b>Normal parking</b><span class="pill green-p" id="phoneNormal">0 free</span></div><p>Walk in · First come, first served</p><strong>₹40 <small>/ visit</small></strong><button class="phone-outline" id="normalPark">Find normal bay</button></div>
+<div class="phone-option premium-option"><div><b>Premium parking</b><span class="pill blue-p" id="phonePremium">0 bookable</span></div><p>Guaranteed space · Advance booking</p><strong>₹100 <small>/ visit</small></strong><label for="premiumSelect">Choose your bay</label><select id="premiumSelect"></select><button class="primary" id="book">Reserve parking</button></div>
+<div class="phone-booking" id="phoneBooking"></div>
+<div class="phone-footer">Illustrative prices · No real payment</div>
+</div><div class="homebar"></div></div>
+</aside>
+</div>
+<section class="lower">
+<div class="panel event-panel"><div class="panel-head"><div><h2>Live system events</h2><small>One shared status across devices.</small></div><button class="outline" id="clearEvents">Clear log</button></div><div id="eventList" aria-live="polite"></div></div>
+<div class="panel scenario-panel"><div class="panel-head"><div><h2>Try the complete journey</h2><small>See how each state changes.</small></div></div><ol class="steps"><li><span>1</span><div><b>Reserve a premium bay</b><p>Blue becomes yellow while the bay is still empty.</p></div></li><li><span>2</span><div><b>Arrive and park</b><p>The sensor detects a car and turns the light red.</p></div></li><li><span>3</span><div><b>Exit the parking lot</b><p>Blue or green returns when the space is available; an active booking stays yellow.</p></div></li></ol><button class="primary" id="walkthrough">Play guided demonstration</button><div id="guideMessage" aria-live="polite"></div></div>
+</section>
+<footer>ParkFlow concept simulator · Sensor, booking and payment events are simulated locally. No actual hardware connected.</footer>
+</main><div id="toast" role="status"></div>
+<script src="model.js"></script><script src="app.js"></script></body></html>
